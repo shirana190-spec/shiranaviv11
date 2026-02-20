@@ -31,6 +31,16 @@
                 <input type="text" id="customerName" class="w-full p-3 border border-pink-100 rounded-xl bg-pink-50 outline-none focus:ring-2 focus:ring-pink-300" placeholder="שם הלקוח">
             </div>
 
+            <!-- זמן איסוף (ליומן בלבד) -->
+            <div>
+                <label class="block text-sm font-bold text-gray-700 mb-2">זמן איסוף (ליומן):</label>
+                <div class="flex gap-2">
+                    <button onclick="setPickup('בוקר')" id="p-בוקר" class="pickup-btn flex-1 py-2 rounded-xl border bg-pink-500 text-white font-bold transition-all active-btn">בוקר</button>
+                    <button onclick="setPickup('צהריים')" id="p-צהריים" class="pickup-btn flex-1 py-2 rounded-xl border bg-white text-gray-500 border-gray-200 font-bold transition-all">צהריים</button>
+                    <button onclick="setPickup('ערב')" id="p-ערב" class="pickup-btn flex-1 py-2 rounded-xl border bg-white text-gray-500 border-gray-200 font-bold transition-all">ערב</button>
+                </div>
+            </div>
+
             <!-- בחירת עוגה -->
             <div>
                 <label class="block text-sm font-bold text-gray-700 mb-1">בחרי עוגה:</label>
@@ -115,6 +125,7 @@
     <script>
         let dietary = 'חלבית';
         let allergy = 'אין';
+        let pickupTime = 'בוקר';
 
         const daysOfWeek = ["ראשון", "שני", "שלישי", "רביעי", "חמישי", "שישי", "שבת"];
 
@@ -126,6 +137,15 @@
             });
             document.getElementById('d-' + val).classList.add('active-btn');
             updatePreview();
+        }
+
+        function setPickup(val) {
+            pickupTime = val;
+            document.querySelectorAll('.pickup-btn').forEach(b => {
+                b.classList.remove('active-btn', 'bg-pink-500', 'text-white');
+                b.classList.add('bg-white', 'text-gray-500');
+            });
+            document.getElementById('p-' + val).classList.add('active-btn');
         }
 
         function setAllergy(val) {
@@ -199,6 +219,7 @@
                 const fullDate = getFormattedDate(dateVal);
                 calText += `תאריך: יום ${dayName}, ${fullDate}\n`;
             }
+            calText += `זמן איסוף: ${pickupTime}\n`;
             calText += `מחיר: ${price}₪\n`;
             calText += `אלרגנים: ${allergyInfo}\n`;
             calText += `סוג: ${dietary}\n`;
@@ -239,7 +260,7 @@
             const title = encodeURIComponent(`${name}: ${cake}`);
             const dayName = getDayName(dateVal);
             const fullDate = getFormattedDate(dateVal);
-            const details = encodeURIComponent(`תאריך: יום ${dayName}, ${fullDate}\n💰 מחיר: ${price}₪\n⚠️ אלרגנים: ${allergyInfo}\n📝 הערות: ${notes}\n🥛 סוג: ${dietary}`);
+            const details = encodeURIComponent(`תאריך: יום ${dayName}, ${fullDate}\n🕒 זמן איסוף: ${pickupTime}\n💰 מחיר: ${price}₪\n⚠️ אלרגנים: ${allergyInfo}\n📝 הערות: ${notes}\n🥛 סוג: ${dietary}`);
             
             const calendarUrl = `https://www.google.com/calendar/render?action=TEMPLATE&text=${title}&dates=${startTime}/${endTime}&details=${details}&sf=true&output=xml&colorId=4`;
             
