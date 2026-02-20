@@ -25,13 +25,13 @@
         </div>
 
         <div class="p-5 space-y-4">
-            <!-- Customer Name -->
+            <!-- שם הלקוח -->
             <div>
                 <label class="block text-sm font-bold text-gray-700 mb-1 italic text-pink-600">שם הלקוח/ה (יופיע ביומן):</label>
                 <input type="text" id="customerName" class="w-full p-3 border border-pink-100 rounded-xl bg-pink-50 outline-none focus:ring-2 focus:ring-pink-300" placeholder="שם הלקוח">
             </div>
 
-            <!-- Cake Selection -->
+            <!-- בחירת עוגה -->
             <div>
                 <label class="block text-sm font-bold text-gray-700 mb-1">בחרי עוגה:</label>
                 <select id="cakeType" onchange="updatePreview()" class="w-full p-3 border border-pink-100 rounded-xl bg-pink-50 outline-none focus:ring-2 focus:ring-pink-300">
@@ -47,7 +47,7 @@
                 </select>
             </div>
 
-            <!-- Dairy/Parve Toggle -->
+            <!-- סוג עוגה -->
             <div>
                 <label class="block text-sm font-bold text-gray-700 mb-2">סוג עוגה:</label>
                 <div class="flex gap-2">
@@ -56,13 +56,13 @@
                 </div>
             </div>
 
-            <!-- Additional Notes -->
+            <!-- פרטים נוספים -->
             <div>
                 <label class="block text-sm font-bold text-gray-700 mb-1">פרטים נוספים / כיתוב:</label>
                 <textarea id="notes" oninput="updatePreview()" class="w-full p-3 border border-pink-100 rounded-xl bg-pink-50 h-24 outline-none resize-none focus:ring-2 focus:ring-pink-300" placeholder="מה לכתוב על העוגה?"></textarea>
             </div>
 
-            <!-- Allergens -->
+            <!-- אלרגנים -->
             <div>
                 <label class="block text-sm font-bold text-gray-700 mb-1">אלרגנים:</label>
                 <div class="flex gap-2 mb-2">
@@ -72,7 +72,7 @@
                 <input type="text" id="allergyDetails" oninput="updatePreview()" class="hidden w-full p-3 border border-pink-100 rounded-xl bg-pink-50 outline-none shadow-inner" placeholder="פרטי את האלרגיה...">
             </div>
 
-            <!-- Price and Date -->
+            <!-- מחיר ותאריך -->
             <div class="grid grid-cols-2 gap-3">
                 <div>
                     <label class="block text-sm font-bold text-gray-700 mb-1 text-center">תאריך:</label>
@@ -84,23 +84,30 @@
                 </div>
             </div>
 
-            <!-- Preview Display -->
+            <!-- תצוגה מקדימה -->
             <div class="bg-gray-50 rounded-2xl p-4 border border-pink-100 mt-4">
                 <p class="text-[10px] text-pink-400 font-bold mb-2">תצוגה מקדימה לווטסאפ:</p>
                 <div id="preview" class="text-[12px] text-gray-800 whitespace-pre-wrap leading-relaxed overflow-y-auto max-h-40 font-medium"></div>
             </div>
 
-            <!-- Action Buttons -->
+            <!-- כפתורי פעולה -->
             <div class="space-y-2 pt-2">
                 <button onclick="copyMsg()" id="copyBtn" class="w-full py-4 bg-pink-600 text-white rounded-2xl font-bold text-lg hover:bg-pink-700 transition-all shadow-lg active:scale-95 flex items-center justify-center gap-2">
                     <span>📱</span>
                     העתקת הודעה לווטסאפ
                 </button>
-                
-                <button onclick="openGoogleCalendar()" class="w-full py-3 bg-blue-500 text-white rounded-2xl font-bold text-md hover:bg-blue-600 transition-all shadow-md active:scale-95 flex items-center justify-center gap-2">
-                    <span>📅</span>
-                    הוספה ליומן (08:00)
-                </button>
+
+                <div class="grid grid-cols-2 gap-2">
+                    <button onclick="copyCalendarDetails()" id="copyCalBtn" class="py-3 bg-pink-400 text-white rounded-2xl font-bold text-sm hover:bg-pink-500 transition-all shadow-md active:scale-95 flex items-center justify-center gap-2">
+                        <span>📋</span>
+                        העתקת פרטים ליומן
+                    </button>
+                    
+                    <button onclick="openGoogleCalendar()" class="py-3 bg-blue-500 text-white rounded-2xl font-bold text-sm hover:bg-blue-600 transition-all shadow-md active:scale-95 flex items-center justify-center gap-2">
+                        <span>📅</span>
+                        הוספה ליומן (08:00)
+                    </button>
+                </div>
             </div>
         </div>
     </div>
@@ -133,6 +140,18 @@
             updatePreview();
         }
 
+        function getDayName(dateVal) {
+            if (!dateVal) return "";
+            const dateObj = new Date(dateVal);
+            return daysOfWeek[dateObj.getDay()];
+        }
+
+        function getFormattedDate(dateVal) {
+            if (!dateVal) return "";
+            const [y, m, d] = dateVal.split('-');
+            return `${d}/${m}/${y}`;
+        }
+
         function updatePreview() {
             const cake = document.getElementById('cakeType').value || '---';
             const notes = document.getElementById('notes').value;
@@ -147,10 +166,9 @@
             msg += `אלרגנים: ${allergy === 'יש' ? (allergyDetails || 'יש לציין') : 'אין'}\n`;
             
             if(dateVal) {
-                const dateObj = new Date(dateVal);
-                const dayName = daysOfWeek[dateObj.getDay()];
-                const [y, m, d] = dateVal.split('-');
-                msg += `תאריך: יום ${dayName}, ${d}/${m}/${y}\n`;
+                const dayName = getDayName(dateVal);
+                const fullDate = getFormattedDate(dateVal);
+                msg += `תאריך: יום ${dayName}, ${fullDate}\n`;
                 msg += `איסוף בתיאום מראש\n`;
             }
 
@@ -165,6 +183,40 @@
             msg += `שיהיה במזל טוב ורק בשמחות 🎉🎉`;
 
             document.getElementById('preview').innerText = msg;
+        }
+
+        function copyCalendarDetails() {
+            const name = document.getElementById('customerName').value || 'לקוח';
+            const cake = document.getElementById('cakeType').value || 'הזמנה';
+            const notes = document.getElementById('notes').value || '';
+            const price = document.getElementById('price').value || '0';
+            const allergyInfo = allergy === 'יש' ? document.getElementById('allergyDetails').value : 'אין';
+            const dateVal = document.getElementById('orderDate').value;
+            
+            let calText = `${name}: ${cake}\n`;
+            if(dateVal) {
+                const dayName = getDayName(dateVal);
+                const fullDate = getFormattedDate(dateVal);
+                calText += `תאריך: יום ${dayName}, ${fullDate}\n`;
+            }
+            calText += `מחיר: ${price}₪\n`;
+            calText += `אלרגנים: ${allergyInfo}\n`;
+            calText += `סוג: ${dietary}\n`;
+            if(notes) calText += `הערות: ${notes}`;
+
+            const el = document.createElement('textarea');
+            el.value = calText;
+            document.body.appendChild(el);
+            el.select();
+            document.execCommand('copy');
+            document.body.removeChild(el);
+
+            const btn = document.getElementById('copyCalBtn');
+            const originalContent = btn.innerHTML;
+            btn.innerText = 'הועתק! ✅';
+            setTimeout(() => {
+                btn.innerHTML = originalContent;
+            }, 2000);
         }
 
         function openGoogleCalendar() {
@@ -184,12 +236,10 @@
             const startTime = dateClean + "T080000";
             const endTime = dateClean + "T083000";
             
-            // Header for Google Calendar (No emoji as requested previously)
             const title = encodeURIComponent(`${name}: ${cake}`);
-            
-            const dateObj = new Date(dateVal);
-            const dayName = daysOfWeek[dateObj.getDay()];
-            const details = encodeURIComponent(`יום: ${dayName}\n💰 מחיר: ${price}₪\n⚠️ אלרגנים: ${allergyInfo}\n📝 הערות: ${notes}\n🥛 סוג: ${dietary}`);
+            const dayName = getDayName(dateVal);
+            const fullDate = getFormattedDate(dateVal);
+            const details = encodeURIComponent(`תאריך: יום ${dayName}, ${fullDate}\n💰 מחיר: ${price}₪\n⚠️ אלרגנים: ${allergyInfo}\n📝 הערות: ${notes}\n🥛 סוג: ${dietary}`);
             
             const calendarUrl = `https://www.google.com/calendar/render?action=TEMPLATE&text=${title}&dates=${startTime}/${endTime}&details=${details}&sf=true&output=xml&colorId=4`;
             
