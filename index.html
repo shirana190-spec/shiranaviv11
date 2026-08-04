@@ -3,287 +3,381 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>סיכום הזמנת עוגה 🎂</title>
+    <title>Shiran Aviv - עוגות מעוצבות</title>
     <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@300;400;600;700&display=swap" rel="stylesheet">
     <style>
         body { 
             font-family: 'Assistant', sans-serif; 
             background-color: #fff1f2; 
             -webkit-tap-highlight-color: transparent;
         }
-        .pink-card { box-shadow: 0 10px 15px -3px rgba(244, 114, 182, 0.2); }
-        select, input, textarea { font-size: 16px !important; }
-        .active-btn { background-color: #db2777 !important; color: white !important; border-color: #db2777 !important; }
+        .pink-card { box-shadow: 0 20px 25px -5px rgba(244, 114, 182, 0.1), 0 10px 10px -5px rgba(244, 114, 182, 0.04); }
+        .allergen-btn.active { 
+            background-color: #fdf2f8; 
+            border-color: #ec4899; 
+            color: #be185d;
+            transform: scale(0.98);
+            font-weight: bold;
+        }
+        .active-btn { background-color: #db2777 !important; color: white !important; border-color: #db2777 !important; transform: scale(0.98); }
+        select, input, textarea { font-size: 16px !important; transition: all 0.2s ease; }
+        .btn-hover:active { transform: scale(0.95); }
     </style>
 </head>
-<body class="min-h-screen p-2 md:p-4 flex items-center justify-center">
+<body class="min-h-screen p-2 md:p-6 flex flex-col items-center pb-12">
 
-    <div class="w-full max-w-md bg-white rounded-3xl overflow-hidden border border-pink-100 pink-card">
-        <div class="bg-pink-500 p-5 text-white text-center">
-            <h1 class="text-xl font-bold">סיכום ופירוט הזמנה 🎂</h1>
+    <!-- Header Section -->
+    <div class="w-full max-w-md mb-6 text-center text-white bg-gradient-to-br from-pink-400 via-pink-500 to-pink-600 p-10 rounded-b-[3.5rem] shadow-2xl relative overflow-hidden">
+        <div class="relative z-10">
+            <h1 class="text-4xl font-bold tracking-tight">Shiran Aviv</h1>
+            <p class="text-pink-100 mt-2 text-xl font-light opacity-90 border-t border-pink-300/30 pt-2 inline-block leading-tight">עוגות מעוצבות</p>
         </div>
+    </div>
 
-        <div class="p-5 space-y-4">
-            <!-- שם הלקוח -->
-            <div>
-                <label class="block text-sm font-bold text-gray-700 mb-1 italic text-pink-600">שם הלקוח/ה (יופיע ביומן):</label>
-                <input type="text" id="customerName" class="w-full p-3 border border-pink-100 rounded-xl bg-pink-50 outline-none focus:ring-2 focus:ring-pink-300" placeholder="שם הלקוח">
-            </div>
-
-            <!-- זמן איסוף (ליומן בלבד) -->
-            <div>
-                <label class="block text-sm font-bold text-gray-700 mb-2">זמן איסוף (ליומן):</label>
-                <div class="flex gap-2">
-                    <button onclick="setPickup('בוקר')" id="p-בוקר" class="pickup-btn flex-1 py-2 rounded-xl border bg-pink-500 text-white font-bold transition-all active-btn">בוקר</button>
-                    <button onclick="setPickup('צהריים')" id="p-צהריים" class="pickup-btn flex-1 py-2 rounded-xl border bg-white text-gray-500 border-gray-200 font-bold transition-all">צהריים</button>
-                    <button onclick="setPickup('ערב')" id="p-ערב" class="pickup-btn flex-1 py-2 rounded-xl border bg-white text-gray-500 border-gray-200 font-bold transition-all">ערב</button>
+    <div class="w-full max-w-md bg-white/95 backdrop-blur-sm rounded-[2.5rem] overflow-hidden border border-pink-50 pink-card">
+        <div class="p-6 space-y-6">
+            
+            <!-- Customer Info -->
+            <div class="grid grid-cols-1 gap-4">
+                <div>
+                    <label class="block text-sm font-bold text-gray-600 mb-2 mr-1">שם הלקוחה (ליומן):</label>
+                    <input type="text" id="customerName" class="w-full p-3.5 border border-pink-100 rounded-2xl bg-pink-50/30 outline-none focus:ring-2 focus:ring-pink-300" placeholder="שם מלא...">
+                </div>
+                <div>
+                    <label class="block text-sm font-bold text-gray-600 mb-2 mr-1">זמן איסוף (ליומן):</label>
+                    <div class="flex gap-2">
+                        <button onclick="setPickup('בוקר')" id="p-בוקר" class="pickup-btn flex-1 py-2.5 rounded-xl border bg-white text-gray-400 border-gray-100 transition-all active-btn">בוקר</button>
+                        <button onclick="setPickup('צהריים')" id="p-צהריים" class="pickup-btn flex-1 py-2.5 rounded-xl border bg-white text-gray-400 border-gray-100 transition-all">צהריים</button>
+                        <button onclick="setPickup('ערב')" id="p-ערב" class="pickup-btn flex-1 py-2.5 rounded-xl border bg-white text-gray-400 border-gray-100 transition-all">ערב</button>
+                    </div>
                 </div>
             </div>
 
-            <!-- בחירת עוגה -->
-            <div>
-                <label class="block text-sm font-bold text-gray-700 mb-1">בחרי עוגה:</label>
-                <select id="cakeType" onchange="updatePreview()" class="w-full p-3 border border-pink-100 rounded-xl bg-pink-50 outline-none focus:ring-2 focus:ring-pink-300">
-                    <option value="">-- בחרי מהרשימה --</option>
-                    <option value="עוגת בנטו קוטר 10">עוגת בנטו קוטר 10</option>
-                    <option value="עוגת גן בנונית">עוגת גן בנונית</option>
-                    <option value="עוגת גן גדולה a3">עוגת גן גדולה a3</option>
-                    <option value="עוגת דף סוכר קוטר 22">עוגת דף סוכר קוטר 22</option>
-                    <option value="עוגת דמויות מדף סוכר קוטר 22">עוגת דמויות מדף סוכר קוטר 22</option>
-                    <option value="עוגת וינטג קוטר 20">עוגת וינטג קוטר 20</option>
-                    <option value="עוגה מעוצבת בנונית">עוגה מעוצבת בנונית</option>
-                    <option value="עוגה מעוצבת גבוה">עוגה מעוצבת גבוה</option>
-                </select>
-            </div>
+            <hr class="border-pink-50">
 
-            <!-- סוג עוגה -->
-            <div>
-                <label class="block text-sm font-bold text-gray-700 mb-2">סוג עוגה:</label>
+            <!-- Cake Selection -->
+            <div class="space-y-4">
+                <div>
+                    <label class="block text-sm font-bold text-gray-600 mb-2 mr-1">סוג העוגה:</label>
+                    <select id="cakeType" onchange="toggleOtherCakeInput(); updatePreview();" class="w-full p-3.5 border border-pink-100 rounded-2xl bg-pink-50/30 outline-none focus:ring-2 focus:ring-pink-300">
+                        <option value="">-- בחרי מהרשימה --</option>
+                        <option value="עוגת בנטו קוטר 10">עוגת בנטו קוטר 10</option>
+                        <option value="עוגת גן בנונית">עוגת גן בנונית</option>
+                        <option value="עוגת גן גדולה a3">עוגת גן גדולה a3</option>
+                        <option value="עוגת דף סוכר קוטר 22">עוגת דף סוכר קוטר 22</option>
+                        <option value="עוגת דמויות מדף סוכר קוטר 22">עוגת דמויות מדף סוכר קוטר 22</option>
+                        <option value="עוגת וינטג קוטר 20">עוגת וינטג קוטר 20</option>
+                        <option value="עוגה מעוצבת בנונית">עוגה מעוצבת בנונית</option>
+                        <option value="עוגה מעוצבת גבוה">עוגה מעוצבת גבוה</option>
+                        <option value="אחר">אחר (פירוט חופשי)</option>
+                    </select>
+                    <input type="text" id="otherCakeDetail" oninput="updatePreview()" class="hidden w-full p-3.5 border border-pink-200 rounded-2xl bg-pink-50 mt-2 outline-none shadow-inner" placeholder="איזו עוגה זו?">
+                </div>
+
                 <div class="flex gap-2">
                     <button onclick="setDietary('חלבית')" id="d-חלבית" class="diet-btn flex-1 py-3 rounded-xl border bg-pink-500 text-white font-bold transition-all active-btn">חלבית</button>
-                    <button onclick="setDietary('פרווה')" id="d-פרווה" class="diet-btn flex-1 py-3 rounded-xl border bg-white text-gray-500 border-gray-200 font-bold transition-all">פרווה</button>
+                    <button onclick="setDietary('פרווה')" id="d-פרווה" class="diet-btn flex-1 py-3 rounded-xl border bg-white text-gray-400 border-gray-100 font-bold transition-all">פרווה</button>
                 </div>
             </div>
 
-            <!-- פרטים נוספים -->
+            <!-- Allergens Grid -->
             <div>
-                <label class="block text-sm font-bold text-gray-700 mb-1">פרטים נוספים / כיתוב:</label>
-                <textarea id="notes" oninput="updatePreview()" class="w-full p-3 border border-pink-100 rounded-xl bg-pink-50 h-24 outline-none resize-none focus:ring-2 focus:ring-pink-300" placeholder="מה לכתוב על העוגה?"></textarea>
-            </div>
-
-            <!-- אלרגנים -->
-            <div>
-                <label class="block text-sm font-bold text-gray-700 mb-1">אלרגנים:</label>
-                <div class="flex gap-2 mb-2">
-                    <button onclick="setAllergy('אין')" id="a-אין" class="aller-btn flex-1 py-2 rounded-xl border bg-pink-500 text-white font-bold transition-all active-btn">אין</button>
-                    <button onclick="setAllergy('יש')" id="a-יש" class="aller-btn flex-1 py-2 rounded-xl border bg-white text-gray-500 border-gray-200 font-bold transition-all">יש</button>
+                <label class="block text-sm font-bold text-gray-600 mb-3 mr-1">אלרגנים (סימון מסיר את האזהרה הכללית):</label>
+                <div class="grid grid-cols-2 gap-2" id="allergenGrid">
+                    <button onclick="toggleAllergen('גלוטן')" class="allergen-btn p-3 rounded-xl border border-pink-50 bg-white flex items-center justify-center gap-2 text-gray-500 transition-all text-sm btn-hover">
+                        <span>🌾</span> גלוטן
+                    </button>
+                    <button onclick="toggleAllergen('אגוזים')" class="allergen-btn p-3 rounded-xl border border-pink-50 bg-white flex items-center justify-center gap-2 text-gray-500 transition-all text-sm btn-hover">
+                        <span>🥜</span> אגוזים
+                    </button>
+                    <button onclick="toggleAllergen('בוטנים')" class="allergen-btn p-3 rounded-xl border border-pink-50 bg-white flex items-center justify-center gap-2 text-gray-500 transition-all text-sm btn-hover">
+                        <span>🥜</span> בוטנים
+                    </button>
+                    <button onclick="toggleAllergen('ביצים')" class="allergen-btn p-3 rounded-xl border border-pink-50 bg-white flex items-center justify-center gap-2 text-gray-500 transition-all text-sm btn-hover">
+                        <span>🥚</span> ביצים
+                    </button>
+                    <button onclick="toggleAllergen('חלב')" class="allergen-btn p-3 rounded-xl border border-pink-50 bg-white flex items-center justify-center gap-2 text-gray-500 transition-all text-sm btn-hover">
+                        <span>🧀</span> חלב
+                    </button>
+                    <button onclick="toggleAllergen('סויה')" class="allergen-btn p-3 rounded-xl border border-pink-50 bg-white flex items-center justify-center gap-2 text-gray-500 transition-all text-sm btn-hover">
+                        <span>🌱</span> סויה
+                    </button>
+                    <button onclick="toggleAllergen('שומשום')" class="allergen-btn p-3 rounded-xl border border-pink-50 bg-white flex items-center justify-center gap-2 text-gray-500 transition-all text-sm btn-hover">
+                        <span>🫘</span> שומשום
+                    </button>
+                    <button onclick="toggleAllergen('אחר')" id="otherBtn" class="allergen-btn p-3 rounded-xl border border-pink-50 bg-white flex items-center justify-center gap-2 text-gray-500 transition-all text-sm btn-hover">
+                        <span>➕</span> אחר
+                    </button>
                 </div>
-                <input type="text" id="allergyDetails" oninput="updatePreview()" class="hidden w-full p-3 border border-pink-100 rounded-xl bg-pink-50 outline-none shadow-inner" placeholder="פרטי את האלרגיה...">
+                <input type="text" id="otherAllergenDetail" oninput="updatePreview()" class="hidden w-full p-3.5 border border-pink-200 rounded-2xl bg-pink-50 mt-2 outline-none shadow-inner" placeholder="פרטי את האלרגיה...">
             </div>
 
-            <!-- מחיר ותאריך -->
+            <!-- Notes -->
+            <div>
+                <label class="block text-sm font-bold text-gray-600 mb-2 mr-1">הערות ועיצוב:</label>
+                <textarea id="notes" oninput="updatePreview()" class="w-full p-3.5 border border-pink-100 rounded-2xl bg-pink-50/30 h-24 outline-none resize-none" placeholder="כיתוב, צבעים וכו'..."></textarea>
+            </div>
+
+            <!-- Price and Date -->
             <div class="grid grid-cols-2 gap-3">
-                <div>
-                    <label class="block text-sm font-bold text-gray-700 mb-1 text-center">תאריך:</label>
-                    <input type="date" id="orderDate" onchange="updatePreview()" class="w-full p-2 border border-pink-100 rounded-xl bg-pink-50 text-center">
+                <div class="bg-pink-50/50 p-3 rounded-2xl border border-pink-100 text-center">
+                    <label class="block text-[10px] font-bold text-pink-400 mb-1 uppercase tracking-wider">תאריך אספקה</label>
+                    <input type="date" id="orderDate" onchange="updatePreview()" class="w-full bg-transparent text-center font-bold text-gray-700 outline-none">
                 </div>
-                <div>
-                    <label class="block text-sm font-bold text-gray-700 mb-1 text-center">מחיר (₪):</label>
-                    <input type="number" id="price" oninput="updatePreview()" class="w-full p-2 border border-pink-100 rounded-xl bg-pink-50 font-bold text-center" placeholder="0">
+                <div class="bg-pink-50/50 p-3 rounded-2xl border border-pink-100 text-center">
+                    <label class="block text-[10px] font-bold text-pink-400 mb-1 uppercase tracking-wider">מחיר סופי (₪)</label>
+                    <input type="number" id="price" oninput="updatePreview()" class="w-full bg-transparent text-center font-bold text-gray-700 outline-none" placeholder="0">
                 </div>
             </div>
 
-            <!-- תצוגה מקדימה -->
-            <div class="bg-gray-50 rounded-2xl p-4 border border-pink-100 mt-4">
-                <p class="text-[10px] text-pink-400 font-bold mb-2">תצוגה מקדימה לווטסאפ:</p>
-                <div id="preview" class="text-[12px] text-gray-800 whitespace-pre-wrap leading-relaxed overflow-y-auto max-h-40 font-medium"></div>
+            <!-- Preview Card -->
+            <div class="bg-gray-50 rounded-[2.5rem] p-5 border border-pink-50 shadow-inner relative">
+                <div class="absolute top-4 left-4 text-[10px] bg-pink-100 text-pink-500 px-2 py-0.5 rounded-full font-bold uppercase tracking-wider">תצוגה מקדימה</div>
+                <div id="preview" class="text-[13px] text-gray-700 whitespace-pre-wrap leading-relaxed overflow-y-auto max-h-48 pt-4 font-medium"></div>
             </div>
 
-            <!-- כפתורי פעולה -->
-            <div class="space-y-2 pt-2">
-                <button onclick="copyMsg()" id="copyBtn" class="w-full py-4 bg-pink-600 text-white rounded-2xl font-bold text-lg hover:bg-pink-700 transition-all shadow-lg active:scale-95 flex items-center justify-center gap-2">
-                    <span>📱</span>
-                    העתקת הודעה לווטסאפ
+            <!-- Actions -->
+            <div class="space-y-3">
+                <button onclick="copyMsg()" id="copyBtn" class="w-full py-5 bg-pink-600 text-white rounded-2xl font-bold text-xl hover:bg-pink-700 shadow-lg flex items-center justify-center gap-2 btn-hover transition-all">
+                    📋 העתקת הודעה לווטסאפ
                 </button>
-
+                
                 <div class="grid grid-cols-2 gap-2">
-                    <button onclick="copyCalendarDetails()" id="copyCalBtn" class="py-3 bg-pink-400 text-white rounded-2xl font-bold text-sm hover:bg-pink-500 transition-all shadow-md active:scale-95 flex items-center justify-center gap-2">
-                        <span>📋</span>
-                        העתקת פרטים ליומן
+                    <button onclick="openGoogleCalendar()" class="py-3 bg-blue-500 text-white rounded-2xl font-bold text-sm shadow-md btn-hover transition-all">
+                        📅 הוספה ליומן
                     </button>
-                    
-                    <button onclick="openGoogleCalendar()" class="py-3 bg-blue-500 text-white rounded-2xl font-bold text-sm hover:bg-blue-600 transition-all shadow-md active:scale-95 flex items-center justify-center gap-2">
-                        <span>📅</span>
-                        הוספה ליומן (08:00)
+                    <button onclick="copyCalendarDetails()" id="copyCalBtn" class="py-3 bg-pink-100 text-pink-600 rounded-2xl font-bold text-sm btn-hover shadow-sm transition-all border border-pink-200">
+                        📎 העתקה ליומן
                     </button>
                 </div>
+
+                <button onclick="copyShortSummary()" id="copyShortBtn" class="w-full py-3 bg-pink-50 text-pink-600 rounded-2xl font-bold text-sm btn-hover shadow-sm transition-all border border-pink-200 flex items-center justify-center gap-2">
+                    📝 העתקת סיכום מקוצר
+                </button>
+                
+                <button onclick="resetForm()" class="w-full py-3 bg-gray-100 text-gray-500 rounded-2xl font-bold text-sm btn-hover transition-all">
+                    🔄 ניקוי טופס
+                </button>
             </div>
         </div>
     </div>
 
     <script>
         let dietary = 'חלבית';
-        let allergy = 'אין';
         let pickupTime = 'בוקר';
-
+        let selectedAllergens = [];
         const daysOfWeek = ["ראשון", "שני", "שלישי", "רביעי", "חמישי", "שישי", "שבת"];
 
         function setDietary(val) {
             dietary = val;
-            document.querySelectorAll('.diet-btn').forEach(b => {
-                b.classList.remove('active-btn', 'bg-pink-500', 'text-white');
-                b.classList.add('bg-white', 'text-gray-500');
-            });
+            document.querySelectorAll('.diet-btn').forEach(b => b.classList.remove('active-btn', 'bg-pink-500', 'text-white'));
             document.getElementById('d-' + val).classList.add('active-btn');
             updatePreview();
         }
 
         function setPickup(val) {
             pickupTime = val;
-            document.querySelectorAll('.pickup-btn').forEach(b => {
-                b.classList.remove('active-btn', 'bg-pink-500', 'text-white');
-                b.classList.add('bg-white', 'text-gray-500');
-            });
+            document.querySelectorAll('.pickup-btn').forEach(b => b.classList.remove('active-btn', 'bg-pink-500', 'text-white'));
             document.getElementById('p-' + val).classList.add('active-btn');
         }
 
-        function setAllergy(val) {
-            allergy = val;
-            const input = document.getElementById('allergyDetails');
-            document.querySelectorAll('.aller-btn').forEach(b => {
-                b.classList.remove('active-btn', 'bg-pink-500', 'text-white');
-                b.classList.add('bg-white', 'text-gray-500');
-            });
-            document.getElementById('a-' + val).classList.add('active-btn');
-            if(val === 'יש') input.classList.remove('hidden'); else { input.classList.add('hidden'); input.value = ''; }
+        function toggleOtherCakeInput() {
+            const cakeSelect = document.getElementById('cakeType');
+            const otherCakeInput = document.getElementById('otherCakeDetail');
+            if (cakeSelect.value === 'אחר') {
+                otherCakeInput.classList.remove('hidden');
+                otherCakeInput.focus();
+            } else {
+                otherCakeInput.classList.add('hidden');
+                otherCakeInput.value = '';
+            }
+        }
+
+        function toggleAllergen(name) {
+            const index = selectedAllergens.indexOf(name);
+            const btn = Array.from(document.querySelectorAll('.allergen-btn')).find(b => b.innerText.includes(name));
+            const otherInput = document.getElementById('otherAllergenDetail');
+            
+            if (index === -1) {
+                selectedAllergens.push(name);
+                btn.classList.add('active');
+                if (name === 'אחר') {
+                    otherInput.classList.remove('hidden');
+                    otherInput.focus();
+                }
+            } else {
+                selectedAllergens.splice(index, 1);
+                btn.classList.remove('active');
+                if (name === 'אחר') {
+                    otherInput.classList.add('hidden');
+                    otherInput.value = '';
+                }
+            }
             updatePreview();
         }
 
-        function getDayName(dateVal) {
-            if (!dateVal) return "";
-            const dateObj = new Date(dateVal);
-            return daysOfWeek[dateObj.getDay()];
+        function getAllergensString() {
+            const otherText = document.getElementById('otherAllergenDetail').value;
+            let list = selectedAllergens.filter(a => a !== 'אחר');
+            if (selectedAllergens.includes('אחר') && otherText.trim() !== "") {
+                list.push(otherText.trim());
+            }
+            return list.length > 0 ? list.join(', ') : 'אין';
         }
 
-        function getFormattedDate(dateVal) {
-            if (!dateVal) return "";
-            const [y, m, d] = dateVal.split('-');
-            return `${d}/${m}/${y}`;
-        }
-
-        function updatePreview() {
-            const cake = document.getElementById('cakeType').value || '---';
+        function generateMessage() {
+            const cakeSelect = document.getElementById('cakeType').value;
+            const otherCakeText = document.getElementById('otherCakeDetail').value;
+            const cake = (cakeSelect === 'אחר') ? (otherCakeText || '---') : (cakeSelect || '---');
             const notes = document.getElementById('notes').value;
             const price = document.getElementById('price').value || '0';
             const dateVal = document.getElementById('orderDate').value;
-            const allergyDetails = document.getElementById('allergyDetails').value;
+            const allergensText = getAllergensString();
 
             let msg = `*סיכום ופירוט הזמנה* 🎂\n\n`;
             msg += `${cake}\n`;
             msg += `עוגה ${dietary}\n`;
             if(notes) msg += `פרטים נוספים: ${notes}\n`;
-            msg += `אלרגנים: ${allergy === 'יש' ? (allergyDetails || 'יש לציין') : 'אין'}\n`;
+            msg += `אלרגנים: ${allergensText}\n`;
             
             if(dateVal) {
-                const dayName = getDayName(dateVal);
-                const fullDate = getFormattedDate(dateVal);
-                msg += `תאריך: יום ${dayName}, ${fullDate}\n`;
+                const dateObj = new Date(dateVal + 'T12:00:00');
+                const dayName = daysOfWeek[dateObj.getDay()];
+                const [y, m, d] = dateVal.split('-');
+                msg += `תאריך: יום ${dayName}, ${d}/${m}/${y}\n`;
                 msg += `איסוף בתיאום מראש\n`;
             }
 
             msg += `*סה"כ לתשלום: ₪${price}*\n\n`;
-            msg += `*פירוט אלרגנים:*\n`;
-            msg += `העוגה מכילה /עלולה להכיל כל שאריות עקבות מזעריות של שקדים, בוטנים, אגוזים, חלב, לקטוז ולכן לא מתאימה לבעלי רגישויות או אלרגיות.\n\n`;
+
+            if (selectedAllergens.length === 0) {
+                msg += `*פירוט אלרגנים:*\n`;
+                msg += `העוגה מכילה /עלולה להכיל כל שאריות עקבות מזעריות של שקדים, בוטנים, אגוזים, חלב, לקטוז ולכן לא מתאימה לבעלי רגישויות או אלרגיות.\n\n`;
+            }
+
             msg += `*נוהל ביטול*\n`;
             msg += `*עד שלושה ימים לפני תוחזר המקדמה לאחר מכן - לא.*\n\n`;
             msg += `יש לבצע העברת מקדמה בסך 100 ₪ פייבוקס / ביט בכדי לסגור את ההזמנה🙏\n\n`;
             msg += `*לאישור וסגירת הזמנה*\n`;
             msg += `*נא לשלוח קראתי ומאשר/ת.*\n\n`;
             msg += `שיהיה במזל טוב ורק בשמחות 🎉🎉`;
-
-            document.getElementById('preview').innerText = msg;
+            
+            return msg;
         }
 
-        function copyCalendarDetails() {
-            const name = document.getElementById('customerName').value || 'לקוח';
-            const cake = document.getElementById('cakeType').value || 'הזמנה';
-            const notes = document.getElementById('notes').value || '';
-            const price = document.getElementById('price').value || '0';
-            const allergyInfo = allergy === 'יש' ? document.getElementById('allergyDetails').value : 'אין';
-            const dateVal = document.getElementById('orderDate').value;
-            
-            let calText = `${name}: ${cake}\n`;
-            if(dateVal) {
-                const dayName = getDayName(dateVal);
-                const fullDate = getFormattedDate(dateVal);
-                calText += `תאריך: יום ${dayName}, ${fullDate}\n`;
-            }
-            calText += `זמן איסוף: ${pickupTime}\n`;
-            calText += `מחיר: ${price}₪\n`;
-            calText += `אלרגנים: ${allergyInfo}\n`;
-            calText += `סוג: ${dietary}\n`;
-            if(notes) calText += `הערות: ${notes}`;
+        function updatePreview() {
+            document.getElementById('preview').innerText = generateMessage();
+        }
 
+        function copyMsg() {
+            const text = generateMessage();
             const el = document.createElement('textarea');
-            el.value = calText;
+            el.value = text;
+            el.style.position = 'fixed';
+            el.style.opacity = '0';
             document.body.appendChild(el);
-            el.select();
+            el.focus(); el.select();
             document.execCommand('copy');
             document.body.removeChild(el);
-
-            const btn = document.getElementById('copyCalBtn');
-            const originalContent = btn.innerHTML;
+            
+            const btn = document.getElementById('copyBtn');
+            const orig = btn.innerText;
             btn.innerText = 'הועתק! ✅';
+            btn.style.backgroundColor = '#16a34a';
             setTimeout(() => {
-                btn.innerHTML = originalContent;
+                btn.innerText = orig;
+                btn.style.backgroundColor = '';
             }, 2000);
         }
 
         function openGoogleCalendar() {
             const name = document.getElementById('customerName').value || 'לקוח';
-            const cake = document.getElementById('cakeType').value || 'הזמנה';
+            const cakeSelect = document.getElementById('cakeType').value;
+            const otherCakeText = document.getElementById('otherCakeDetail').value;
+            const cake = (cakeSelect === 'אחר') ? (otherCakeText || 'הזמנה') : (cakeSelect || 'הזמנה');
             const dateVal = document.getElementById('orderDate').value;
-            const notes = document.getElementById('notes').value || '';
-            const price = document.getElementById('price').value || '0';
-            const allergyInfo = allergy === 'יש' ? document.getElementById('allergyDetails').value : 'אין';
-            
-            if (!dateVal) {
-                alert("אנא בחרי תאריך להזמנה 📅");
-                return;
-            }
+            if (!dateVal) { alert("אנא בחרי תאריך 📅"); return; }
 
             const dateClean = dateVal.replace(/-/g, '');
-            const startTime = dateClean + "T080000";
-            const endTime = dateClean + "T083000";
-            
             const title = encodeURIComponent(`${name}: ${cake}`);
-            const dayName = getDayName(dateVal);
-            const fullDate = getFormattedDate(dateVal);
-            const details = encodeURIComponent(`תאריך: יום ${dayName}, ${fullDate}\n🕒 זמן איסוף: ${pickupTime}\n💰 מחיר: ${price}₪\n⚠️ אלרגנים: ${allergyInfo}\n📝 הערות: ${notes}\n🥛 סוג: ${dietary}`);
+            const dateObj = new Date(dateVal + 'T12:00:00');
+            const [y, m, d] = dateVal.split('-');
+            const details = encodeURIComponent(`תאריך: יום ${daysOfWeek[dateObj.getDay()]}, ${d}/${m}/${y}\n🕒 איסוף: ${pickupTime}\n💰 מחיר: ${document.getElementById('price').value || '0'}₪\n⚠️ אלרגנים: ${getAllergensString()}\n🥛 סוג: ${dietary}\n📝 הערות: ${document.getElementById('notes').value}`);
             
-            const calendarUrl = `https://www.google.com/calendar/render?action=TEMPLATE&text=${title}&dates=${startTime}/${endTime}&details=${details}&sf=true&output=xml&colorId=4`;
-            
-            window.open(calendarUrl, '_blank');
+            window.open(`https://www.google.com/calendar/render?action=TEMPLATE&text=${title}&dates=${dateClean}T080000/${dateClean}T083000&details=${details}&sf=true&output=xml&colorId=4`, '_blank');
         }
 
-        function copyMsg() {
-            const text = document.getElementById('preview').innerText;
-            const el = document.createElement('textarea');
-            el.value = text;
-            document.body.appendChild(el);
-            el.select();
-            document.execCommand('copy');
-            document.body.removeChild(el);
+        function copyCalendarDetails() {
+            const name = document.getElementById('customerName').value || 'לקוח';
+            const cakeSelect = document.getElementById('cakeType').value;
+            const cake = (cakeSelect === 'אחר') ? (document.getElementById('otherCakeDetail').value || 'הזמנה') : (cakeSelect || 'הזמנה');
+            const dateVal = document.getElementById('orderDate').value;
             
-            const btn = document.getElementById('copyBtn');
-            const originalContent = btn.innerHTML;
-            btn.innerText = 'הועתק! ✅';
-            btn.classList.replace('bg-pink-600', 'bg-green-600');
-            setTimeout(() => {
-                btn.innerHTML = originalContent;
-                btn.classList.replace('bg-green-600', 'bg-pink-600');
-            }, 2000);
+            let calText = `${name}: ${cake}\n`;
+            if(dateVal) {
+                const dateObj = new Date(dateVal + 'T12:00:00');
+                const [y, m, d] = dateVal.split('-');
+                const dayName = daysOfWeek[dateObj.getDay()];
+                calText += `תאריך: יום ${dayName}, ${d}/${m}/${y}\n`;
+            }
+            calText += `זמן איסוף: ${pickupTime}\nמחיר: ${document.getElementById('price').value || '0'}₪\nאלרגנים: ${getAllergensString()}\nסוג: ${dietary}\n`;
+            if(document.getElementById('notes').value) calText += `הערות: ${document.getElementById('notes').value}`;
+
+            const el = document.createElement('textarea');
+            el.value = calText;
+            el.style.position = 'fixed'; el.style.opacity = '0';
+            document.body.appendChild(el); el.focus(); el.select();
+            document.execCommand('copy'); document.body.removeChild(el);
+            
+            const btn = document.getElementById('copyCalBtn');
+            const orig = btn.innerText; btn.innerText = 'הועתק! ✅';
+            setTimeout(() => btn.innerText = orig, 2000);
+        }
+
+        function copyShortSummary() {
+            const cakeSelect = document.getElementById('cakeType').value;
+            const cake = (cakeSelect === 'אחר') ? (document.getElementById('otherCakeDetail').value || 'הזמנה') : (cakeSelect || 'הזמנה');
+            const dateVal = document.getElementById('orderDate').value;
+            
+            let shortText = `*סיכום הזמנה* 🎂\n${cake}\n`;
+            if(dateVal) {
+                const dateObj = new Date(dateVal + 'T12:00:00');
+                const [y, m, d] = dateVal.split('-');
+                const dayName = daysOfWeek[dateObj.getDay()];
+                shortText += `תאריך: יום ${dayName}, ${d}/${m}/${y}\n`;
+            }
+            shortText += `זמן איסוף: בתיאום\nמחיר: ${document.getElementById('price').value || '0'}₪\nאלרגנים: ${getAllergensString()}\nסוג: ${dietary}\n`;
+            if(document.getElementById('notes').value) shortText += `הערות: ${document.getElementById('notes').value}`;
+
+            const el = document.createElement('textarea');
+            el.value = shortText;
+            el.style.position = 'fixed'; el.style.opacity = '0';
+            document.body.appendChild(el); el.focus(); el.select();
+            document.execCommand('copy'); document.body.removeChild(el);
+            
+            const btn = document.getElementById('copyShortBtn');
+            const orig = btn.innerText; btn.innerText = 'הועתק! ✅';
+            setTimeout(() => btn.innerText = orig, 2000);
+        }
+
+        function resetForm() {
+            if(confirm("לנקות את כל הטופס?")) {
+                document.getElementById('customerName').value = '';
+                document.getElementById('cakeType').value = '';
+                document.getElementById('otherCakeDetail').value = '';
+                document.getElementById('otherCakeDetail').classList.add('hidden');
+                document.getElementById('notes').value = '';
+                document.getElementById('price').value = '';
+                document.getElementById('orderDate').value = '';
+                document.getElementById('otherAllergenDetail').value = '';
+                document.getElementById('otherAllergenDetail').classList.add('hidden');
+                selectedAllergens = [];
+                document.querySelectorAll('.allergen-btn').forEach(b => b.classList.remove('active'));
+                setDietary('חלבית');
+                setPickup('בוקר');
+                updatePreview();
+            }
         }
         
         window.onload = updatePreview;
